@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương trình đếm số</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f4f7fb;
+        }
+        .counter-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+            width: 260px;
+        }
+        .count {
+            font-size: 4rem;
+            margin: 20px 0;
+            color: #333;
+        }
+        button {
+            width: 70px;
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            background: #4a90e2;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #357ab8;
+        }
+    </style>
+</head>
+<body>
+    <div class="counter-box">
+        <h1>Đếm số</h1>
+        <div id="count" class="count">0</div>
+        <div>
+            <button id="decrease">-</button>
+            <button id="reset">Reset</button>
+            <button id="increase">+</button>
+        </div>
+    </div>
+    <script>
+        const countElement = document.getElementById('count');
+        const increaseButton = document.getElementById('increase');
+        const decreaseButton = document.getElementById('decrease');
+        const resetButton = document.getElementById('reset');
+
+        let count = 0;
+
+        function updateCount() {
+            countElement.textContent = count;
+        }
+
+        increaseButton.addEventListener('click', () => {
+            count += 1;
+            updateCount();
+        });
+
+        decreaseButton.addEventListener('click', () => {
+            count -= 1;
+            updateCount();
+        });
+
+        resetButton.addEventListener('click', () => {
+            count = 0;
+            updateCount();
+        });
+    </script>
+</body>
+</html>
